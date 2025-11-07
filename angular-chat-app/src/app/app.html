@@ -1,0 +1,51 @@
+<div class="chat-container">
+
+  <div *ngIf="!isUserSet" class="login-container">
+    <h2>Ingresa tu nombre para unirte al chat</h2>
+    <input 
+      type="text" 
+      placeholder="Tu nombre de usuario..." 
+      [(ngModel)]="username"
+      (keyup.enter)="joinChat()"
+    />
+    <button (click)="joinChat()">Unirse</button>
+  </div>
+
+  <div *ngIf="isUserSet" class="chat-wrapper">
+    
+    <header class="chat-header">
+      <h3>Chat en Tiempo Real</h3>
+      <p>Conectado como: <strong>{{ username }}</strong></p>
+    </header>
+
+    <div class="chat-messages">
+      <div *ngFor="let msg of messages" class="message-item">
+        
+        <div *ngIf="msg.type === 'notification'" class="notification">
+          <em>{{ msg.message }}</em>
+        </div>
+
+        <div *ngIf="msg.type === 'chat'" 
+             class="chat-bubble" 
+             [ngClass]="{ 'my-message': msg.user === username, 'other-message': msg.user !== username }">
+          
+          <strong class="username">{{ msg.user }}</strong>
+          <span class="message-text">{{ msg.message }}</span>
+          <small class="timestamp">{{ msg.timestamp | date:'shortTime' }}</small>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="chat-footer">
+      <input 
+        type="text" 
+        placeholder="Escribe tu mensaje..."
+        [(ngModel)]="message"
+        (keyup.enter)="sendMessage()"
+      />
+      <button (click)="sendMessage()">Enviar</button>
+    </footer>
+
+  </div>
+</div>
